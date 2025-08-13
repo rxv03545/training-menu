@@ -1,232 +1,257 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>筋トレ記録</title>
-  <style>
-    :root{
-      --bg:#0f1724; /* dark blue-gray */
-      --card:#0b3b66; /* deep blue */
-      --accent:#1fb6ff; /* light blue */
-      --muted:#9fb7d8;
-      --glass: rgba(255,255,255,0.04);
-      color-scheme: dark;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
-    }
-    html,body{height:100%;margin:0;background:linear-gradient(180deg,#071428 0%, #0b2a44 100%);color:#e6f0fb}
-    .container{max-width:980px;margin:32px auto;padding:20px}
-    header{display:flex;align-items:center;gap:16px}
-    h1{margin:0;font-size:1.6rem;color:var(--accent)}
-    p.lead{margin:6px 0 18px;color:var(--muted)}
-
-    .card{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(8,20,40,0.6);}
-    form{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;align-items:end}
-    label{display:block;font-size:0.85rem;color:var(--muted);margin-bottom:6px}
-    input[type="date"], input[type="number"], select, input[type="time"]{
-      width:100%;padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:var(--glass);color:inherit;font-size:0.95rem;outline:none
-    }
-    .actions{display:flex;gap:10px;align-items:center}
-    button{cursor:pointer;padding:10px 14px;border-radius:10px;border:0;background:linear-gradient(90deg,var(--accent),#3aa0ff);color:#04202e;font-weight:600}
-    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
-
-    table{width:100%;border-collapse:collapse;margin-top:14px}
-    th,td{padding:10px 8px;text-align:left;border-bottom:1px solid rgba(255,255,255,0.03);font-size:0.95rem}
-    th{color:var(--muted);font-weight:600}
-    td small{color:var(--muted);display:block}
-
-    .row-actions{display:flex;gap:8px}
-    .pill{background:rgba(255,255,255,0.03);padding:6px 10px;border-radius:999px;font-size:0.85rem}
-
-    .foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;color:var(--muted);font-size:0.9rem}
-
-    @media (max-width:640px){form{grid-template-columns:repeat(2,1fr)}header{flex-direction:column;align-items:flex-start} }
-  </style>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>筋トレ記録サイト</title>
+		<style>
+			body {
+				font-family: 'Segoe UI', 'Hiragino Kaku Gothic ProN', sans-serif;
+				margin: 0;
+				background: linear-gradient(135deg, #0a2a43 0%, #1976d2 100%);
+				min-height: 100vh;
+				color: #fff;
+			}
+			h1 {
+				text-align: center;
+				margin-top: 2em;
+				color: #fff;
+				letter-spacing: 0.1em;
+				text-shadow: 0 2px 8px #1976d2;
+			}
+			form {
+				background: rgba(255,255,255,0.08);
+				padding: 2em;
+				border-radius: 16px;
+				max-width: 400px;
+				margin: 2em auto 0 auto;
+				box-shadow: 0 4px 24px #0a2a43;
+			}
+			.form-group { margin-bottom: 1.5em; }
+			label { display: block; margin-bottom: 0.5em; font-weight: bold; color: #90caf9; }
+			select, input[type="number"], input[type="date"] {
+				padding: 0.7em;
+				width: 100%;
+				max-width: 300px;
+				border-radius: 8px;
+				border: none;
+				background: #e3f2fd;
+				color: #0a2a43;
+				font-size: 1em;
+				box-shadow: 0 2px 8px #1976d2;
+				margin-top: 0.2em;
+			}
+			select:focus, input:focus {
+				outline: 2px solid #1976d2;
+			}
+			.stars {
+				display: flex;
+				gap: 0.2em;
+				margin-top: 0.2em;
+			}
+			.star {
+				font-size: 1.7em;
+				cursor: pointer;
+				color: #90caf9;
+				transition: color 0.2s;
+				text-shadow: 0 2px 8px #1976d2;
+			}
+			.star.selected {
+				color: #1976d2;
+				text-shadow: 0 2px 8px #fff;
+			}
+			button[type="submit"] {
+				background: linear-gradient(90deg, #1976d2 0%, #64b5f6 100%);
+				color: #fff;
+				border: none;
+				border-radius: 8px;
+				padding: 0.8em 2em;
+				font-size: 1.1em;
+				font-weight: bold;
+				cursor: pointer;
+				box-shadow: 0 2px 8px #1976d2;
+				transition: background 0.2s;
+				margin-top: 1em;
+				width: 100%;
+			}
+			button[type="submit"]:hover {
+				background: linear-gradient(90deg, #1565c0 0%, #42a5f5 100%);
+			}
+			.record-list {
+				margin: 2em auto 0 auto;
+				max-width: 500px;
+			}
+			.record-item {
+				background: rgba(255,255,255,0.95);
+				color: #0a2a43;
+				padding: 1.2em;
+				margin-bottom: 1.2em;
+				border-radius: 12px;
+				box-shadow: 0 2px 12px #1976d2;
+				font-size: 1.05em;
+			}
+			.record-item strong {
+				color: #1976d2;
+			}
+		</style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div>
-        <h1>筋トレ記録</h1>
-        <p class="lead">日付・部位・時間・セット数・重量を記録して保存します。ローカルに保存されます。</p>
-      </div>
-    </header>
+	<h1>筋トレ記録サイト</h1>
+	<form id="workoutForm">
+			<div class="form-group">
+				<label for="date">日付</label>
+				<input type="date" id="date" required>
+			</div>
+			<div class="form-group">
+				<label for="part">部位を選択</label>
+				<select id="part" required>
+					<option value="">--選択してください--</option>
+					<option value="胸">胸</option>
+					<option value="腕">腕</option>
+					<option value="肩">肩</option>
+					<option value="背中">背中</option>
+					<option value="脚">脚</option>
+					<option value="腹">腹</option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label for="exercise">種目を選択</label>
+				<select id="exercise" required>
+					<option value="">--部位を選択してください--</option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label for="sets">セット数</label>
+				<input type="number" id="sets" min="1" max="10" required>
+			</div>
+			<div class="form-group">
+				<label for="weight">重量 (kg)</label>
+				<input type="number" id="weight" min="0" step="0.5" required>
+			</div>
+			<div class="form-group">
+				<label>キツさ (星5段階)</label>
+				<div class="stars" id="stars">
+					<span class="star" data-value="1">★</span>
+					<span class="star" data-value="2">★</span>
+					<span class="star" data-value="3">★</span>
+					<span class="star" data-value="4">★</span>
+					<span class="star" data-value="5">★</span>
+				</div>
+				<input type="hidden" id="difficulty" value="0" required>
+			</div>
+			<button type="submit">記録する</button>
+	</form>
 
-    <section class="card" aria-label="入力フォーム">
-      <form id="logForm">
-        <div>
-          <label for="date">日付</label>
-          <input id="date" name="date" type="date" required />
-        </div>
+	<div class="record-list" id="recordList"></div>
 
-        <div>
-          <label for="part">筋トレ部位</label>
-          <select id="part" name="part" required>
-            <option value="胸">胸</option>
-            <option value="腕">腕</option>
-            <option value="腹">腹</option>
-            <option value="脚">脚</option>
-            <option value="肩">肩</option>
-            <option value="背中">背中</option>
-          </select>
-        </div>
+	<script>
+		const exercises = {
+			'胸': [
+				'ベンチプレス',
+				'インクラインダンベルプレス',
+				'インクラインダンベルフライ',
+				'ナローインクラインダンベルプレス',
+				'ダンベルフライ（外旋）',
+				'ダンベルフライ（内旋）',
+				'ディップス（胸）'
+			],
+			'腕': [
+				'ナローベンチプレス',
+				'インクラインハンマーカール',
+				'バーベルカール',
+				'スカルクラッシャー',
+				'トライセプスエクステンション',
+				'ディップス（腕）'
+			],
+			'肩': [
+				'アーノルドプレス',
+				'フロントレイズ',
+				'サイドレイズ',
+				'ダンベルリアデルトロウイング',
+				'ベンチサポーテッドリアレイズ'
+			],
+			'背中': [
+				'ダンベルシュラック',
+				'シッティングダンベルシュラッグ',
+				'ワンハンドダンベルロウイング（僧帽筋）',
+				'ワンハンドダンベルロウイング（広背筋下部）',
+				'チンニング'
+			],
+			'脚': [
+				'スクワット',
+				'レッグプレス',
+				'ランジ',
+				'レッグエクステンション',
+				'レッグカール',
+				'ブルガリアンスクワット',
+				'スタンディングカーフレイズ'
+			],
+			'腹': [
+				'サイドベンド',
+				'ドローイン',
+				'クランチ'
+			]
+		};
 
-        <div>
-          <label for="time">筋トレ時間（分）</label>
-          <input id="time" name="time" type="number" min="0" step="1" placeholder="例: 45" required />
-        </div>
+		const partSelect = document.getElementById('part');
+		const exerciseSelect = document.getElementById('exercise');
+		partSelect.addEventListener('change', function() {
+			const part = this.value;
+			exerciseSelect.innerHTML = '';
+			if (!part) {
+				exerciseSelect.innerHTML = '<option value="">--部位を選択してください--</option>';
+				return;
+			}
+			exercises[part].forEach(ex => {
+				const opt = document.createElement('option');
+				opt.value = ex;
+				opt.textContent = ex;
+				exerciseSelect.appendChild(opt);
+			});
+		});
 
-        <div>
-          <label for="sets">セット数</label>
-          <input id="sets" name="sets" type="number" min="1" step="1" value="3" required />
-        </div>
+		// 星評価
+		const stars = document.querySelectorAll('.star');
+		const difficultyInput = document.getElementById('difficulty');
+		stars.forEach(star => {
+			star.addEventListener('click', function() {
+				const val = parseInt(this.dataset.value);
+				difficultyInput.value = val;
+				stars.forEach((s, i) => {
+					s.classList.toggle('selected', i < val);
+				});
+			});
+		});
 
-        <div>
-          <label for="kg">重量（kg）</label>
-          <input id="kg" name="kg" type="number" min="0" step="0.5" placeholder="例: 20" required />
-        </div>
-
-        <div class="actions" style="grid-column: span 2">
-          <button id="addBtn" type="submit">追加する</button>
-          <button id="clearBtn" type="button" class="btn-ghost">フォームをクリア</button>
-          <button id="exportBtn" type="button" class="btn-ghost">CSVエクスポート</button>
-        </div>
-      </form>
-
-      <div style="overflow:auto;margin-top:12px">
-        <table id="logTable" aria-live="polite">
-          <thead>
-            <tr>
-              <th>日付</th>
-              <th>部位</th>
-              <th>時間(分)</th>
-              <th>セット</th>
-              <th>重量(kg)</th>
-              <th>操作</th>
-            </tr>
-          </thead>
-          <tbody id="tbody">
-            <!-- rows injected here -->
-          </tbody>
-        </table>
-      </div>
-
-      <div class="foot">
-        <div>合計エントリ数: <span id="count">0</span></div>
-        <div class="pill">データはブラウザのローカルストレージに保存されます。</div>
-      </div>
-    </section>
-  </div>
-
-  <script>
-    const form = document.getElementById('logForm');
-    const tbody = document.getElementById('tbody');
-    const countEl = document.getElementById('count');
-    const exportBtn = document.getElementById('exportBtn');
-    const clearBtn = document.getElementById('clearBtn');
-
-    let entries = JSON.parse(localStorage.getItem('trainingLogs') || '[]');
-    let editingIndex = -1;
-
-    function renderEntries(){
-      tbody.innerHTML = '';
-      entries.sort((a,b)=> b.date.localeCompare(a.date));
-      entries.forEach((e, idx)=>{
-        const tr = document.createElement('tr');
-        tr.innerHTML = `
-          <td>${e.date}</td>
-          <td>${e.part}</td>
-          <td>${e.time}</td>
-          <td>${e.sets}</td>
-          <td>${e.kg}</td>
-          <td class="row-actions">
-            <button data-idx="${idx}" class="btn-edit">編集</button>
-            <button data-idx="${idx}" class="btn-delete">削除</button>
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
-      countEl.textContent = entries.length;
-      attachRowButtons();
-    }
-
-    function attachRowButtons(){
-      document.querySelectorAll('.btn-delete').forEach(btn=>{
-        btn.onclick = ()=>{
-          const i = Number(btn.dataset.idx);
-          if(confirm('本当に削除しますか？')){
-            entries.splice(i,1);
-            saveAndRender();
-          }
-        }
-      });
-      document.querySelectorAll('.btn-edit').forEach(btn=>{
-        btn.onclick = ()=>{
-          const i = Number(btn.dataset.idx);
-          loadToForm(i);
-        }
-      });
-    }
-
-    function loadToForm(i){
-      const e = entries[i];
-      document.getElementById('date').value = e.date;
-      document.getElementById('part').value = e.part;
-      document.getElementById('time').value = e.time;
-      document.getElementById('sets').value = e.sets;
-      document.getElementById('kg').value = e.kg;
-      editingIndex = i;
-      document.getElementById('addBtn').textContent = '更新する';
-    }
-
-    function saveAndRender(){
-      localStorage.setItem('trainingLogs', JSON.stringify(entries));
-      renderEntries();
-      form.reset();
-      editingIndex = -1;
-      document.getElementById('addBtn').textContent = '追加する';
-    }
-
-    form.addEventListener('submit', (ev)=>{
-      ev.preventDefault();
-      const data = {
-        date: document.getElementById('date').value,
-        part: document.getElementById('part').value,
-        time: Number(document.getElementById('time').value) || 0,
-        sets: Number(document.getElementById('sets').value) || 0,
-        kg: Number(document.getElementById('kg').value) || 0,
-      };
-
-      if(!data.date){ alert('日付を入力してください'); return; }
-
-      if(editingIndex >= 0){
-        entries[editingIndex] = data;
-      } else {
-        entries.push(data);
-      }
-      saveAndRender();
-    });
-
-    clearBtn.addEventListener('click', ()=>{ if(confirm('フォームをクリアしますか？')) form.reset(); });
-
-    exportBtn.addEventListener('click', ()=>{
-      if(entries.length === 0){ alert('エントリがありません'); return; }
-      const header = ['日付','部位','時間(分)','セット','重量(kg)'];
-      const rows = entries.map(e=>[e.date,e.part,e.time,e.sets,e.kg]);
-      const csv = [header, ...rows].map(r=>r.map(cell=>`"${String(cell).replace(/"/g,'""')}"`).join(',')).join('\n');
-      const blob = new Blob([csv], {type:'text/csv'});
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = url; a.download = `training_logs_${new Date().toISOString().slice(0,10)}.csv`; a.click(); URL.revokeObjectURL(url);
-    });
-
-    // 初期化
-    (function init(){
-      // set default date to today
-      const d = new Date();
-      const iso = d.toISOString().slice(0,10);
-      if(!document.getElementById('date').value) document.getElementById('date').value = iso;
-      renderEntries();
-    })();
-  </script>
+		// 記録表示
+		const form = document.getElementById('workoutForm');
+		const recordList = document.getElementById('recordList');
+			form.addEventListener('submit', function(e) {
+				e.preventDefault();
+				const date = document.getElementById('date').value;
+				const part = partSelect.value;
+				const exercise = exerciseSelect.value;
+				const sets = document.getElementById('sets').value;
+				const weight = document.getElementById('weight').value;
+				const difficulty = difficultyInput.value;
+				if (!date || !part || !exercise || !sets || !weight || !difficulty || difficulty === '0') {
+					alert('すべての項目を入力してください。');
+					return;
+				}
+				const item = document.createElement('div');
+				item.className = 'record-item';
+				item.innerHTML = `<strong>日付:</strong> ${date}<br>
+					<strong>部位:</strong> ${part}<br>
+					<strong>種目:</strong> ${exercise}<br>
+					<strong>セット数:</strong> ${sets}<br>
+					<strong>重量:</strong> ${weight} kg<br>
+					<strong>キツさ:</strong> <span style='color:#1976d2;'>${'★'.repeat(difficulty)}</span>${'☆'.repeat(5-difficulty)}`;
+				recordList.prepend(item);
+				form.reset();
+				exerciseSelect.innerHTML = '<option value="">--部位を選択してください--</option>';
+				stars.forEach(s => s.classList.remove('selected'));
+				difficultyInput.value = 0;
+			});
+	</script>
 </body>
 </html>
